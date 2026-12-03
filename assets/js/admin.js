@@ -32,12 +32,11 @@ function fill(statement){
   $("pix-holder-input").value=statement.pix.holder||"";
 }
 async function loadPublished(){
-  try{
-    const response=await fetch("./data/current.enc",{cache:"no-store"});
-    if(!response.ok)return false;
-    const statement=await decryptStatement(await response.json(),password);
-    fill(statement);return true;
-  }catch{return false}
+  const response=await fetch("./data/current.enc",{cache:"no-store"});
+  if(response.status===404)return false;
+  if(!response.ok)throw new Error("Não foi possível carregar o arquivo publicado.");
+  const statement=await decryptStatement(await response.json(),password);
+  fill(statement);return true;
 }
 $("admin-unlock-form").addEventListener("submit",async event=>{
   event.preventDefault();$("admin-error").textContent="";
@@ -46,8 +45,14 @@ $("admin-unlock-form").addEventListener("submit",async event=>{
   $("admin-lock").classList.add("hidden");$("admin-app").classList.remove("hidden");
   $("month").value=todayMonth();
   addExpense();
-  const loaded=await loadPublished();
-  if(!loaded){$("publish-feedback").textContent="Nenhuma prestação existente foi carregada. Você pode começar uma nova."}
+  try{
+    const loaded=await loadPublished();
+    if(!loaded)$("publish-feedback").textContent="Nenhuma prestação existente foi encontrada. Você pode começar uma nova.";
+  }catch{
+    $("admin-app").classList.add("hidden");$("admin-lock").classList.remove("hidden");
+    $("admin-error").textContent="Não foi possível abrir a prestação atual. Confira a senha ou o arquivo publicado.";
+    password="";$("admin-password").value="";
+  }
 });
 $("add-expense").addEventListener("click",()=>addExpense());
 $("logout").addEventListener("click",()=>{
