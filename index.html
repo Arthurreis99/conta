@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Demonstrativo mensal de prestação de contas.">
+  <title>Prestação de contas</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/viewer.js"></script>
+</head>
+<body>
+  <main class="page page-narrow">
+    <header class="topbar">
+      <a class="brand" href="./">conta<span>.</span></a>
+      <span class="eyebrow">DEMONSTRATIVO</span>
+    </header>
+
+    <section id="locked" class="panel lock-panel">
+      <div class="symbol">↗</div>
+      <p class="eyebrow">ACESSO AO DEMONSTRATIVO</p>
+      <h1>Prestação de contas</h1>
+      <p class="muted">Informe a senha compartilhada para consultar os valores deste mês.</p>
+      <form id="unlock-form" class="stack">
+        <label for="password">Senha de acesso</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Digite a senha">
+        <button class="button button-primary" type="submit">Acessar demonstrativo</button>
+        <p id="unlock-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="statement" class="hidden">
+      <div class="statement-heading">
+        <div>
+          <p class="eyebrow">PRESTAÇÃO DE CONTAS</p>
+          <h1 id="month-title">Mês de referência</h1>
+          <p class="muted" id="updated-at"></p>
+        </div>
+        <span class="status"><span></span> Publicado</span>
+      </div>
+
+      <section class="panel">
+        <div class="section-heading"><h2>Despesas do mês</h2><span id="expense-count" class="muted small"></span></div>
+        <div id="expense-list" class="expense-list"></div>
+        <div class="total-row">
+          <span>Total necessário</span>
+          <strong id="total-value">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <section class="panel pix-panel">
+        <p class="eyebrow">PAGAMENTO</p>
+        <h2>Chave Pix</h2>
+        <p id="pix-holder" class="muted"></p>
+        <div class="pix-key-row">
+          <code id="pix-key"></code>
+          <button id="copy-pix" class="button button-secondary" type="button">Copiar</button>
+        </div>
+        <p id="copy-feedback" class="muted small" aria-live="polite"></p>
+      </section>
+      <footer class="footer">Demonstrativo de uso pessoal.</footer>
+    </section>
+    <p id="load-error" class="form-error" role="alert"></p>
+  </main>
+</body>
+</html>
